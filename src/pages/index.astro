@@ -3,7 +3,8 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Card from '../components/Card.astro';
-import { traits, projects, posts, links } from '../data/site';
+import LatestPosts from '../components/LatestPosts.astro';
+import { traits, projects, links } from '../data/site';
 ---
 <Layout title="LineXic">
   <div class="mx-auto max-w-[860px] px-5 pt-7 pb-15">
@@ -27,9 +28,7 @@ import { traits, projects, posts, links } from '../data/site';
     </div>
 
     <h2 class="mt-11 mb-3.5 text-[22px] font-bold">最新文章</h2>
-    <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
-      {posts.map((p) => <Card tag={p.date} title={p.title} desc={p.desc} url={p.url} />)}
-    </div>
+    <LatestPosts />
 
     <h2 class="mt-11 mb-3.5 text-[22px] font-bold">找到我</h2>
     <div class="flex flex-wrap gap-2.5">

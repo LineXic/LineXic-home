@@ -1,0 +1,34 @@
+---
+---
+<div id="latest-posts" class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
+  <p class="text-sm text-latte-sub dark:text-mocha-sub">正在从博客 RSS 同步最新文章…</p>
+</div>
+<script>
+  const box = document.getElementById('latest-posts');
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = (d) => {
+    const t = new Date(d);
+    return `${t.getFullYear()}年${String(t.getMonth() + 1).padStart(2, '0')}月${String(t.getDate()).padStart(2, '0')}日`;
+  };
+  fetch('https://www.linexic.top/rss.xml')
+    .then((r) => r.text())
+    .then((xml) => {
+      const doc = new DOMParser().parseFromString(xml, 'text/xml');
+      const items = [...doc.querySelectorAll('item')].slice(0, 6);
+      if (!items.length) throw new Error('empty');
+      box.innerHTML = items.map((it) => {
+        const title = it.querySelector('title')?.textContent?.trim() ?? '';
+        const link = it.querySelector('link')?.textContent?.trim() ?? '#';
+        const desc = it.querySelector('description')?.textContent?.trim() ?? '';
+        const date = it.querySelector('pubDate')?.textContent ?? '';
+        return `<a href="${esc(link)}" target="_blank" rel="noreferrer" class="block rounded-2xl border border-latte-border bg-latte-card p-5 no-underline transition hover:border-latte-accent dark:border-mocha-border dark:bg-mocha-card dark:hover:border-mocha-accent">
+          <span class="text-xs font-bold text-latte-peach dark:text-mocha-peach">${esc(fmt(date))}</span>
+          <h3 class="mt-1 mb-1.5 text-[17px] font-semibold">${esc(title)}</h3>
+          ${desc ? `<p class="m-0 text-sm text-latte-sub dark:text-mocha-sub">${esc(desc)}</p>` : ''}
+        </a>`;
+      }).join('');
+    })
+    .catch(() => {
+      box.innerHTML = '<p class="text-sm text-latte-sub dark:text-mocha-sub">文章同步失败，<a class="text-latte-accent dark:text-mocha-accent" href="https://www.linexic.top/" target="_blank" rel="noreferrer">去博客看看</a></p>';
+    });
+</script>
