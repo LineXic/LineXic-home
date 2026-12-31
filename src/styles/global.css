@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-latte-base: #eff1f5;
+  --color-latte-card: #ffffff;
+  --color-latte-text: #4c4f69;
+  --color-latte-sub: #6c6f85;
+  --color-latte-accent: #1e66f5;
+  --color-latte-peach: #fe640b;
+  --color-latte-border: #ccd0da;
+  --color-mocha-base: #1e1e2e;
+  --color-mocha-card: #313244;
+  --color-mocha-text: #cdd6f4;
+  --color-mocha-sub: #a6adc8;
+  --color-mocha-accent: #89b4fa;
+  --color-mocha-peach: #fab387;
+  --color-mocha-border: #45475a;
+}
+
+body {
+  @apply bg-latte-base text-latte-text dark:bg-mocha-base dark:text-mocha-text;
+  font-family: system-ui, 'Microsoft YaHei', sans-serif;
+  line-height: 1.75;
+}

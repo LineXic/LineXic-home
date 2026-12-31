@@ -1,0 +1,9 @@
+---
+const { tag, title, desc, url } = Astro.props;
+---
+<a href={url} target="_blank" rel="noreferrer"
+   class="block rounded-2xl border border-latte-border bg-latte-card p-5 no-underline transition hover:border-latte-accent dark:border-mocha-border dark:bg-mocha-card dark:hover:border-mocha-accent">
+  <span class="text-xs font-bold text-latte-peach dark:text-mocha-peach">{tag}</span>
+  <h3 class="mt-1 mb-1.5 text-[17px] font-semibold">{title}</h3>
+  {desc && <p class="m-0 text-sm text-latte-sub dark:text-mocha-sub">{desc}</p>}
+</a>

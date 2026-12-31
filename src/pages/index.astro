@@ -1,80 +1,43 @@
 ---
-const projects = [
-  { name: "LineXic's website", desc: 'Astro 博客，写技术、生活和折腾记录，评论用 Twikoo。', url: 'https://www.linexic.top/', tag: '博客' },
-  { name: '说说', desc: 'Ech0 自托管的碎碎念，日常标签，配图走自己的图床。', url: 'https://echo.linexic.top/', tag: '自托管' },
-  { name: '图床', desc: 'CloudFlare-ImgBed 部署在 Workers 上，D1 + KV + R2，跟着上游更新。', url: 'https://img.linexic.top/', tag: '自托管' },
-];
-const traits = ['身份 · 学生', '地址 · 中国', '语言 · 中文', '动手派', '细节控', '开源与自托管'];
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Card from '../components/Card.astro';
+import { traits, projects, posts, links } from '../data/site';
 ---
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>LineXic</title>
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<style>
-  :root{--bg:#eff1f5;--surface:#e6e9ef;--card:#ffffff;--text:#4c4f69;--sub:#6c6f85;--accent:#1e66f5;--peach:#fe640b;--border:#ccd0da}
-  html.dark{--bg:#1e1e2e;--surface:#181825;--card:#313244;--text:#cdd6f4;--sub:#a6adc8;--accent:#89b4fa;--peach:#fab387;--border:#45475a}
-  *{box-sizing:border-box} body{margin:0;font-family:system-ui,'Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
-  .wrap{max-width:860px;margin:auto;padding:28px 20px 60px}
-  header{display:flex;justify-content:space-between;align-items:center}
-  .logo{font-weight:700} button{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:6px 14px;cursor:pointer}
-  h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.25} .hero-row{display:flex;align-items:center;gap:22px;margin:56px 0 8px;flex-wrap:wrap} .avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--card);box-shadow:0 6px 24px rgba(76,79,105,.18)}
-  .accent{color:var(--accent)} .lead{color:var(--sub);font-size:17px;max-width:640px}
-  .traits{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-  .trait{border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:14px;background:var(--card)}
-  h2{margin:44px 0 14px;font-size:22px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;text-decoration:none;color:inherit;display:block}
-  .card:hover{border-color:var(--accent)} .card h3{margin:0 0 6px;font-size:17px}
-  .card p{margin:0;color:var(--sub);font-size:14px} .tag{color:var(--peach);font-size:12px;font-weight:700}
-  blockquote{margin:44px 0 0;padding:20px 22px;background:var(--surface);border-left:4px solid var(--accent);border-radius:12px;font-size:18px}
-  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .links a{color:var(--accent);text-decoration:none;border:1px solid var(--border);background:var(--card);border-radius:999px;padding:6px 16px}
-  footer{margin-top:52px;color:var(--sub);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header><span class="logo">LineXic</span><button id="theme">深色模式</button></header>
-  <div class="hero-row"><img class="avatar" src="/avatar.png" alt="LineXic 头像" /><div><h1>你好，我是文心<br /><span class="accent">LineXic</span></h1></div></div>
-  <p class="lead">记录日常、折腾与灵感。这里是我的数字书房与创作归档。信开源、免费和自托管——能自己搭的，就不交给别人。</p>
-  <div class="traits">{traits.map(t => <span class="trait">{t}</span>)}</div>
-  <h2>正在做的事</h2>
-  <div class="grid">
-    {projects.map(p => (
-      <a class="card" href={p.url} target="_blank" rel="noreferrer">
-        <span class="tag">{p.tag}</span><h3>{p.name}</h3><p>{p.desc}</p>
-      </a>
-    ))}
-  </div>
+<Layout title="LineXic">
+  <div class="mx-auto max-w-[860px] px-5 pt-7 pb-15">
+    <Header />
+    <div class="mt-14 mb-2 flex flex-wrap items-center gap-5.5">
+      <img class="h-26 w-26 rounded-full border-[3px] border-latte-card object-cover shadow-[0_6px_24px_rgba(76,79,105,.18)] dark:border-mocha-card" src="/avatar.png" alt="LineXic 头像" />
+      <h1 class="m-0 text-[clamp(30px,6vw,48px)] leading-tight font-bold">
+        你好，我是文心<br /><span class="text-latte-accent dark:text-mocha-accent">LineXic</span>
+      </h1>
+    </div>
+    <p class="max-w-[640px] text-[17px] text-latte-sub dark:text-mocha-sub">
+      记录日常、折腾与灵感。这里是我的数字书房与创作归档。信开源、免费和自托管——能自己搭的，就不交给别人。
+    </p>
+    <div class="my-5.5 flex flex-wrap gap-2">
+      {traits.map((t) => <span class="rounded-full border border-latte-border bg-latte-card px-3 py-0.5 text-sm dark:border-mocha-border dark:bg-mocha-card">{t}</span>)}
+    </div>
 
-  <h2>最新文章</h2>
-  <div class="grid">
-    <a class="card" href="https://www.linexic.top/post/build-nodewarden/" target="_blank" rel="noreferrer"><span class="tag">2026年11月08日</span><h3>如何通过 NodeWarden 来搭建自己的密码部署服务的</h3><p>自建密码储存开源项目，以及如何搭建并和 Bitwarden 同步</p></a>
-    <a class="card" href="https://www.linexic.top/post/monthly-18-2026-oct/" target="_blank" rel="noreferrer"><span class="tag">2026年10月30日</span><h3>月记 18：2026 年 10 月小结</h3><p>目前为止最忙的一个月</p></a>
-    <a class="card" href="https://www.linexic.top/post/monthly-17-2026-sept/" target="_blank" rel="noreferrer"><span class="tag">2026年9月30日</span><h3>月记 17：2026 年 9 月小结</h3></a>
-    <a class="card" href="https://www.linexic.top/post/he-bei-yi-shi-yi-xiao-fu/" target="_blank" rel="noreferrer"><span class="tag">2026年9月19日</span><h3>关于河北“一市一校服”政策的自我解读</h3><p>这样人性化的政策我们又没赶上</p></a>
-    <a class="card" href="https://www.linexic.top/post/huo-xia-qu-de-li-you/" target="_blank" rel="noreferrer"><span class="tag">2026年9月19日</span><h3>读马特·海格《活下去的理由》</h3></a>
-    <a class="card" href="https://www.linexic.top/post/blog-three-year/" target="_blank" rel="noreferrer"><span class="tag">2026年9月11日</span><h3>博客三周年记</h3><p>原来已经三周年了，一起来看看这一年里博客都发生了哪些变化吧。</p></a>
+    <h2 class="mt-11 mb-3.5 text-[22px] font-bold">正在做的事</h2>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
+      {projects.map((p) => <Card tag={p.tag} title={p.name} desc={p.desc} url={p.url} />)}
+    </div>
+
+    <h2 class="mt-11 mb-3.5 text-[22px] font-bold">最新文章</h2>
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3.5">
+      {posts.map((p) => <Card tag={p.date} title={p.title} desc={p.desc} url={p.url} />)}
+    </div>
+
+    <h2 class="mt-11 mb-3.5 text-[22px] font-bold">找到我</h2>
+    <div class="flex flex-wrap gap-2.5">
+      {links.map((l) => (
+        <a href={l.url} target="_blank" rel="noreferrer"
+           class="rounded-full border border-latte-border bg-latte-card px-4 py-1.5 text-latte-accent no-underline dark:border-mocha-border dark:bg-mocha-card dark:text-mocha-accent">{l.name}</a>
+      ))}
+    </div>
+    <Footer />
   </div>
-  <h2>找到我</h2>
-  <div class="links">
-    <a href="https://www.linexic.top/" target="_blank" rel="noreferrer">博客</a>
-    <a href="https://github.com/LineXic" target="_blank" rel="noreferrer">GitHub</a>
-    <a href="https://echo.linexic.top/" target="_blank" rel="noreferrer">说说</a>
-    <a href="https://www.linexic.top/rss.xml" target="_blank" rel="noreferrer">订阅 RSS</a>
-  </div>
-  <footer><span>© LineXic · Astro 构建 · Catppuccin 配色</span><span>北京时间 <span id="clock">--:--:--</span></span></footer>
-</div>
-<script>
-  const btn=document.getElementById('theme');
-  btn.addEventListener('click',()=>{const d=document.documentElement.classList.toggle('dark');btn.textContent=d?'浅色模式':'深色模式';});
-  const tick=()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});};
-  tick();setInterval(tick,1000);
-</script>
-</body>
-</html>
+</Layout>

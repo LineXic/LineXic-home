@@ -1,0 +1,14 @@
+---
+---
+<footer class="mt-13 flex flex-wrap justify-between gap-2 text-[13px] text-latte-sub dark:text-mocha-sub">
+  <span>© LineXic · Astro + Tailwind CSS · Catppuccin 配色</span>
+  <span>北京时间 <span id="clock">--:--:--</span></span>
+</footer>
+<script>
+  const tick = () => {
+    const el = document.getElementById('clock');
+    if (el) el.textContent = new Date().toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
+  };
+  tick();
+  setInterval(tick, 1000);
+</script>

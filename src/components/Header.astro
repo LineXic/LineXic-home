@@ -1,0 +1,13 @@
+---
+---
+<header class="flex items-center justify-between">
+  <span class="font-bold">LineXic</span>
+  <button id="theme" class="cursor-pointer rounded-full border border-latte-border bg-latte-card px-3.5 py-1.5 text-sm dark:border-mocha-border dark:bg-mocha-card">深色模式</button>
+</header>
+<script>
+  const btn = document.getElementById('theme');
+  btn?.addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    btn.textContent = dark ? '浅色模式' : '深色模式';
+  });
+</script>
