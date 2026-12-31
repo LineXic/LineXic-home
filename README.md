@@ -39,13 +39,20 @@ pnpm build
 pnpm preview
 ```
 
-部署：把 `dist/` 丢到 Vercel / Cloudflare Pages / GitHub Pages / 自己的服务器都行。Vercel 和 Cloudflare Pages 连上本仓库后构建命令填 `pnpm build`、输出目录填 `dist` 即可自动部署。
+部署到 Vercel 或 Cloudflare Pages（推荐，二选一）：仓库已带好两边的配置文件，连上仓库就能直接用，不用手填构建设置。
+
+- **Vercel**：Import 本仓库即可。根目录 `vercel.json` 已声明 framework=astro、构建命令 `pnpm build`、输出目录 `dist`、安装命令 `pnpm install`。之后每次 push 到 main 自动重新部署。
+- **Cloudflare Pages**：Workers & Pages → Create → Pages → Connect to Git 选本仓库。根目录 `wrangler.toml` 已声明 `pages_build_output_dir = "dist"`；控制台里构建命令填 `pnpm build`、构建输出目录填 `dist`（若控制台已自动识别可直接保存）。之后每次 push 到 main 自动重新部署，自定义域名在项目 Settings → Custom domains 里绑。
+
+也可以把 `dist/` 丢到 GitHub Pages 或自己的服务器，纯静态文件无特殊要求。
 
 ## 目录结构与每个文件的作用
 
 ```
 LineXic-home/
 ├── astro.config.mjs          # Astro 配置
+├── vercel.json               # Vercel 部署配置（连仓库即用）
+├── wrangler.toml             # Cloudflare Pages 部署配置（输出目录 dist）
 ├── package.json              # 依赖与脚本
 ├── pnpm-lock.yaml            # 依赖锁定文件（pnpm 自动生成，不要手改）
 ├── .gitignore                # 忽略 node_modules/、dist/、.astro/
