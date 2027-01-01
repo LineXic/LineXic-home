@@ -1,13 +1,62 @@
 ---
+const options = [
+  { value: 'light', label: '浅色模式' },
+  { value: 'system', label: '跟随系统' },
+  { value: 'dark', label: '深色模式' },
+];
 ---
 <header class="flex items-center justify-between">
   <span class="font-bold">LineXic</span>
-  <button id="theme" class="cursor-pointer rounded-full border border-latte-border bg-latte-card px-3.5 py-1.5 text-sm dark:border-mocha-border dark:bg-mocha-card">深色模式</button>
+  <div id="theme-switch" role="radiogroup" aria-label="主题模式"
+       class="flex items-center gap-0.5 rounded-full border border-latte-border bg-latte-card p-1 dark:border-mocha-border dark:bg-mocha-card">
+    {options.map((o) => (
+      <button type="button" role="radio" aria-checked="false" data-theme-value={o.value}
+              title={o.label} aria-label={o.label}
+              class="theme-option flex h-7 w-9 cursor-pointer items-center justify-center rounded-full text-latte-sub transition hover:text-latte-text dark:text-mocha-sub dark:hover:text-mocha-text">
+        {o.value === 'light' && (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        )}
+        {o.value === 'system' && (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        )}
+        {o.value === 'dark' && (
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        )}
+      </button>
+    ))}
+  </div>
 </header>
+<style>
+  .theme-option[aria-checked="true"] {
+    background: var(--color-latte-base);
+    color: var(--color-latte-text);
+    box-shadow: 0 1px 4px rgba(76, 79, 105, .18);
+  }
+  :global(.dark) .theme-option[aria-checked="true"] {
+    background: var(--color-mocha-border);
+    color: var(--color-mocha-text);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .35);
+  }
+</style>
 <script>
-  const btn = document.getElementById('theme');
-  btn?.addEventListener('click', () => {
-    const dark = document.documentElement.classList.toggle('dark');
-    btn.textContent = dark ? '浅色模式' : '深色模式';
-  });
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.theme-option');
+
+  function apply(mode: string) {
+    const dark = mode === 'dark' || (mode === 'system' && media.matches);
+    document.documentElement.classList.toggle('dark', dark);
+    buttons.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeValue === mode)));
+  }
+
+  let mode = localStorage.getItem('theme') || 'system';
+  if (!['light', 'system', 'dark'].includes(mode)) mode = 'system';
+  apply(mode);
+
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.themeValue || 'system';
+    localStorage.setItem('theme', mode);
+    apply(mode);
+  }));
+
+  media.addEventListener('change', () => { if (mode === 'system') apply(mode); });
 </script>
