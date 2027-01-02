@@ -2,6 +2,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  color-scheme: light dark;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
 @theme {
   --color-latte-base: #eff1f5;
   --color-latte-card: #ffffff;
